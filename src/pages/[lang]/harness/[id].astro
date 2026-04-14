@@ -4,7 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import DomainBadge from '@/components/DomainBadge.astro';
 import TabNav from '@/components/TabNav.astro';
 import MarkdownRenderer from '@/components/MarkdownRenderer.astro';
-import CopyCommandPlaceholder from '@/components/CopyCommandPlaceholder.astro';
+import CopyCommandButton from '@/components/CopyCommandButton';
 
 export async function getStaticPaths() {
   const all = await getCollection('harness');
@@ -54,7 +54,7 @@ const otherLang = lang === 'ko' ? 'en' : 'ko';
         ))}
       </div>
     )}
-    <CopyCommandPlaceholder id={entry.data.id} />
+    <CopyCommandButton id={entry.data.id} client:load />
   </div>
 
   <TabNav tabs={tabs} />
