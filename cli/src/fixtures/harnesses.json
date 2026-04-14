@@ -1,0 +1,17 @@
+[
+  {
+    "id": "46-product-manager",
+    "lang": "ko",
+    "title": "Product Manager",
+    "rawPaths": {
+      "claudeMd": "ko/46-product-manager/.claude/CLAUDE.md",
+      "agents": [
+        "ko/46-product-manager/.claude/agents/prd-writer.md",
+        "ko/46-product-manager/.claude/agents/sprint-planner.md"
+      ],
+      "skills": [
+        "ko/46-product-manager/.claude/skills/rice-prioritizer"
+      ]
+    }
+  }
+]
