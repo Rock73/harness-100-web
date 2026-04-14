@@ -208,6 +208,22 @@ async function main() {
     );
   }
   console.log(`Wrote ${entries.length} files to ${outDir}`);
+
+  // Emit a flat index for the companion CLI and runtime consumers.
+  const publicDataDir = path.resolve(process.cwd(), 'public/data');
+  await fs.mkdir(publicDataDir, { recursive: true });
+  const flatIndex = entries.map((e) => ({
+    id: e.id,
+    lang: e.lang,
+    title: e.title,
+    rawPaths: e.rawPaths,
+  }));
+  await fs.writeFile(
+    path.join(publicDataDir, 'harnesses.json'),
+    JSON.stringify(flatIndex, null, 2),
+    'utf8',
+  );
+  console.log(`Wrote flat index to ${publicDataDir}/harnesses.json`);
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
