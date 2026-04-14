@@ -1,0 +1,18 @@
+---
+export interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const command = `npx harness-100 add ${id}`;
+---
+<div class="flex items-stretch border border-border rounded overflow-hidden font-mono text-sm">
+  <code class="bg-bg-elevated px-3 py-2 text-accent-green flex-1">$ {command}</code>
+  <button
+    type="button"
+    class="px-3 py-2 border-l border-border bg-bg-elevated text-text-muted cursor-not-allowed"
+    disabled
+    title="Copy — interactive in Plan 3"
+  >
+    📋
+  </button>
+</div>

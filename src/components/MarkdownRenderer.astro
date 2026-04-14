@@ -1,0 +1,12 @@
+---
+import { Code } from 'astro:components';
+
+export interface Props {
+  body: string;
+  lang?: string;
+}
+const { body, lang = 'markdown' } = Astro.props;
+---
+<div class="prose prose-invert max-w-none">
+  <Code code={body} lang={lang} theme="github-dark" />
+</div>

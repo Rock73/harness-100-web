@@ -1,0 +1,38 @@
+---
+export interface Tab {
+  id: string;
+  label: string;
+  count?: number;
+}
+export interface Props {
+  tabs: Tab[];
+  activeId?: string;
+}
+const { tabs, activeId } = Astro.props;
+---
+<nav class="flex gap-1 border-b border-border mb-6 font-mono text-sm" role="tablist">
+  {tabs.map((tab) => (
+    <a
+      href={`#${tab.id}`}
+      data-tab={tab.id}
+      class:list={[
+        'px-4 py-2 border-b-2 -mb-px transition-colors',
+        activeId === tab.id
+          ? 'border-accent text-text'
+          : 'border-transparent text-text-muted hover:text-text',
+      ]}
+      role="tab"
+    >
+      {tab.label}
+      {typeof tab.count === 'number' && (
+        <span class="ml-1 text-text-muted">({tab.count})</span>
+      )}
+    </a>
+  ))}
+</nav>
+
+<style is:global>
+  [data-tab-panel] { display: none; }
+  [data-tab-panel]:target { display: block; }
+  body:not(:has(:target)) [data-tab-panel][data-default] { display: block; }
+</style>
