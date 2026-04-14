@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-bg text-text font-sans;
+    color-scheme: dark;
+  }
+  body {
+    @apply min-h-screen;
+  }
+  code, pre {
+    @apply font-mono;
+  }
+}
