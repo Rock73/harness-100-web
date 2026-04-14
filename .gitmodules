@@ -1,0 +1,3 @@
+[submodule "harness-100"]
+	path = harness-100
+	url = https://github.com/revfactory/harness-100.git
