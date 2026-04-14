@@ -1,0 +1,8 @@
+slug: sample
+title: 샘플 컬렉션
+title_en: Sample Collection
+description: 테스트용 컬렉션입니다.
+description_en: A sample collection for testing.
+harnesses:
+  - 46-product-manager
+  - 84-meeting-strategist

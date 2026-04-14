@@ -1,0 +1,9 @@
+slug: engineering-starter
+title: 엔지니어링 스타터팩
+title_en: Engineering Starter
+description: CI/CD·코드 리뷰·인시던트 대응. 엔지니어링 팀이 품질 게이트를 세우는 3종 세트.
+description_en: CI/CD, code review, incident response. Three harnesses to set up quality gates for an engineering team.
+harnesses:
+  - 20-cicd-pipeline
+  - 21-code-reviewer
+  - 25-incident-postmortem

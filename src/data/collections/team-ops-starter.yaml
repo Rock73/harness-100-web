@@ -1,0 +1,9 @@
+slug: team-ops-starter
+title: 팀 운영 스타터팩
+title_en: Team Ops Starter
+description: 스프린트·회의·리스크 관리의 기본기. 작은 팀이 하루 만에 업무 체계를 세우는 3종 세트.
+description_en: Sprint, meetings, risk — the essentials. Three harnesses to bootstrap a small team in a day.
+harnesses:
+  - 46-product-manager
+  - 84-meeting-strategist
+  - 88-risk-register

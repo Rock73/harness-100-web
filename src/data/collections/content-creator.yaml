@@ -1,0 +1,10 @@
+slug: content-creator
+title: 콘텐츠 크리에이터 팩
+title_en: Content Creator Pack
+description: 유튜브·팟캐스트·뉴스레터를 동시에 돌리는 1인 미디어를 위한 4종 세트.
+description_en: Four harnesses for solo creators running YouTube, podcast, and newsletter pipelines in parallel.
+harnesses:
+  - 01-youtube-production
+  - 02-podcast-studio
+  - 03-newsletter-engine
+  - 04-content-repurposer
