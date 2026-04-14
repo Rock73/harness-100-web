@@ -46,10 +46,17 @@ pnpm run parse
 
 - `src/scripts/parse-harness.ts` — reads `harness-100/` submodule, emits JSON to `src/content/harness/`
 - `src/scripts/domain-map.ts` — harness number → domain lookup
+- `src/scripts/load-collections.ts` — reads `src/data/collections/*.yaml` for curated bundles
 - `src/content/config.ts` — Zod schema for harness entries
-- `src/pages/` — Astro routes (index redirect, `[lang]/browse`)
-- `src/components/` — Astro components (BaseLayout, HarnessCard, DomainBadge)
-- `src/layouts/BaseLayout.astro` — shared page chrome
+- `src/data/collections/*.yaml` — hand-curated harness bundles
+- `src/pages/` — Astro routes:
+  - `index.astro` — root redirect → `/ko/`
+  - `[lang]/index.astro` — hybrid home (hero + collections + domains + recent)
+  - `[lang]/browse.astro` — full catalog grid
+  - `[lang]/harness/[id].astro` — detail page with Overview/Agents/Skills/CLAUDE.md tabs
+  - `about.astro`
+- `src/components/` — BaseLayout, HarnessCard, DomainBadge, CollectionCard, TabNav, MarkdownRenderer, CopyCommandPlaceholder
+- `src/layouts/BaseLayout.astro` — shared page chrome with header nav
 
 ## Spec & Plans
 
