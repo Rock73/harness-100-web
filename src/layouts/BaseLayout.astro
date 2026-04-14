@@ -1,5 +1,7 @@
 ---
 import '@/styles/global.css';
+import '@/styles/pagefind.css';
+import SearchBar from '@/components/SearchBar';
 
 export interface Props {
   title: string;
@@ -29,8 +31,11 @@ const {
   </head>
   <body class="bg-bg text-text min-h-screen">
     <header class="border-b border-border">
-      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="/" class="font-mono text-accent font-semibold">$ harness-100</a>
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <a href="/" class="font-mono text-accent font-semibold whitespace-nowrap">$ harness-100</a>
+        <div class="flex-1 flex justify-center">
+          <SearchBar client:load />
+        </div>
         <nav class="flex gap-6 text-sm text-text-muted">
           <a href={`/${lang}/browse`} class="hover:text-text">Browse</a>
           <a href={`/${lang}/collections`} class="hover:text-text">Collections</a>
