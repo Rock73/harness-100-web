@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import path from 'node:path';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HarnessCard from '@/components/HarnessCard.astro';
+import CollectionCard from '@/components/CollectionCard.astro';
+import { loadCollections } from '@/scripts/load-collections';
+import { DOMAINS } from '@/scripts/domain-map';
+
+export async function getStaticPaths() {
+  return [
+    { params: { lang: 'ko' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params as { lang: 'ko' | 'en' };
+
+const all = await getCollection('harness');
+const entries = all.filter((e) => e.data.lang === lang);
+
+const collectionsDir = path.resolve(process.cwd(), 'src/data/collections');
+const collections = await loadCollections(collectionsDir);
+
+const domainCounts = new Map<string, number>();
+for (const e of entries) {
+  domainCounts.set(e.data.domain, (domainCounts.get(e.data.domain) ?? 0) + 1);
+}
+
+const featured = entries
+  .sort((a, b) => a.data.number - b.data.number)
+  .slice(0, 6);
+
+const HERO_KO = {
+  tagline: '한국어 개발자를 위한 Claude Code 레시피북',
+  subline: '100개의 프로덕션 grade agent·skill harness. 골라서 `.claude/`에 넣으면 끝.',
+  browseCta: '전체 카탈로그 보기',
+  featuredHeading: '추천 큐레이션',
+  domainsHeading: '도메인별 탐색',
+  featuredLatestHeading: '최근 추가된 harness',
+  note: '컬렉션 상세 페이지는 Plan 3에서 준비 중입니다.',
+};
+const HERO_EN = {
+  tagline: 'A curated Claude Code recipe book',
+  subline: '100 production-grade agent/skill harnesses. Pick one, drop it in `.claude/`.',
+  browseCta: 'Browse all',
+  featuredHeading: 'Featured collections',
+  domainsHeading: 'By domain',
+  featuredLatestHeading: 'Recently added',
+  note: 'Collection detail pages land in Plan 3.',
+};
+const hero = lang === 'ko' ? HERO_KO : HERO_EN;
+---
+<BaseLayout title={lang === 'ko' ? '홈' : 'Home'} lang={lang}>
+  <section class="mb-12 border-b border-border pb-10">
+    <p class="font-mono text-accent-green text-sm mb-2">$ harness-100</p>
+    <h1 class="text-3xl md:text-4xl font-semibold mb-3 text-text">{hero.tagline}</h1>
+    <p class="text-text-muted mb-6 max-w-2xl">{hero.subline}</p>
+    <a
+      href={`/${lang}/browse`}
+      class="inline-block px-4 py-2 border border-accent text-accent font-mono text-sm rounded hover:bg-accent/10"
+    >
+      → {hero.browseCta}
+    </a>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-xl font-semibold mb-4 text-text">{hero.featuredHeading}</h2>
+    <p class="text-xs text-text-muted mb-4 font-mono">{hero.note}</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {collections.map((c) => <CollectionCard collection={c} lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-xl font-semibold mb-4 text-text">{hero.domainsHeading}</h2>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+      {DOMAINS.map((domain) => (
+        <a
+          href={`/${lang}/browse#${domain}`}
+          class="block bg-bg-elevated border border-border rounded px-3 py-3 hover:border-accent transition-colors text-center"
+        >
+          <div class="font-mono text-sm text-text">{domain}</div>
+          <div class="font-mono text-xs text-text-muted mt-1">
+            {domainCounts.get(domain) ?? 0} harness
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-semibold mb-4 text-text">{hero.featuredLatestHeading}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {featured.map((entry) => <HarnessCard entry={entry} />)}
+    </div>
+  </section>
+</BaseLayout>

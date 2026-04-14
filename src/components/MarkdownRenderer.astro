@@ -1,11 +1,14 @@
 ---
 import { Code } from 'astro:components';
+import type { ComponentProps } from 'astro/types';
+
+type CodeLang = ComponentProps<typeof Code>['lang'];
 
 export interface Props {
   body: string;
-  lang?: string;
+  lang?: CodeLang;
 }
-const { body, lang = 'markdown' } = Astro.props;
+const { body, lang = 'markdown' as CodeLang } = Astro.props;
 ---
 <div class="prose prose-invert max-w-none">
   <Code code={body} lang={lang} theme="github-dark" />
