@@ -5,6 +5,7 @@ import DomainBadge from '@/components/DomainBadge.astro';
 import TabNav from '@/components/TabNav.astro';
 import MarkdownRenderer from '@/components/MarkdownRenderer.astro';
 import CopyCommandButton from '@/components/CopyCommandButton';
+import FavoriteToggle from '@/components/FavoriteToggle';
 
 export async function getStaticPaths() {
   const all = await getCollection('harness');
@@ -33,6 +34,7 @@ const otherLang = lang === 'ko' ? 'en' : 'ko';
       <div class="flex items-center gap-3">
         <span class="font-mono text-accent-green">#{number.toString().padStart(2, '0')}</span>
         <h1 class="text-2xl font-semibold text-text">{title}</h1>
+        <FavoriteToggle id={entry.data.id} client:load />
         <DomainBadge domain={domain} />
       </div>
       <div class="flex items-center gap-2 font-mono text-xs">

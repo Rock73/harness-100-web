@@ -1,5 +1,6 @@
 ---
 import DomainBadge from './DomainBadge.astro';
+import FavoriteToggle from './FavoriteToggle';
 import type { CollectionEntry } from 'astro:content';
 
 export interface Props {
@@ -11,9 +12,12 @@ const href = `/${lang}/harness/${id}`;
 ---
 <a
   href={href}
-  class="block bg-bg-elevated border border-border rounded-md p-4 hover:border-accent transition-colors"
+  class="block bg-bg-elevated border border-border rounded-md p-4 hover:border-accent transition-colors relative"
 >
-  <div class="flex items-start justify-between gap-2 mb-2">
+  <div class="absolute top-3 right-3">
+    <FavoriteToggle id={id} size="sm" client:load />
+  </div>
+  <div class="flex items-start justify-between gap-2 mb-2 pr-8">
     <div class="flex items-center gap-2">
       <span class="font-mono text-accent-green text-sm">#{number.toString().padStart(2, '0')}</span>
       <h3 class="font-semibold text-text">{title}</h3>

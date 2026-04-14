@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  return [
+    { params: { lang: 'ko' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params as { lang: 'ko' | 'en' };
+
+const all = await getCollection('harness');
+const entries = all.filter((e) => e.data.lang === lang);
+
+const entryData = entries.map((e) => ({
+  id: e.data.id,
+  number: e.data.number,
+  title: e.data.title,
+  domain: e.data.domain,
+  description: e.data.description,
+  agentCount: e.data.agents.length,
+  skillCount: e.data.skills.length,
+}));
+---
+<BaseLayout title={lang === 'ko' ? '즐겨찾기' : 'Favorites'} lang={lang}>
+  <h1 class="text-2xl font-semibold text-text mb-6">
+    {lang === 'ko' ? '⭐ 즐겨찾기' : '⭐ Favorites'}
+  </h1>
+
+  <p id="empty-state" class="text-text-muted">
+    {lang === 'ko'
+      ? '아직 즐겨찾기한 harness가 없습니다. 카드의 ☆를 눌러 추가하세요.'
+      : 'No favorites yet. Click ☆ on a card to add one.'}
+  </p>
+
+  <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 hidden"></div>
+
+  <template id="harness-template">
+    <a
+      class="block bg-bg-elevated border border-border rounded-md p-4 hover:border-accent transition-colors"
+    >
+      <div class="flex items-center gap-2 mb-2">
+        <span class="font-mono text-accent-green text-sm" data-number></span>
+        <h3 class="font-semibold text-text" data-title></h3>
+      </div>
+      <p class="text-sm text-text-muted line-clamp-2 mb-3" data-description></p>
+      <div class="flex gap-4 text-xs text-text-muted font-mono">
+        <span data-agents></span>
+        <span data-skills></span>
+      </div>
+    </a>
+  </template>
+
+  <script define:vars={{ entryData, lang }}>
+    const KEY = 'harness-100:favorites';
+    const favorites = (() => {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+      } catch {
+        return new Set();
+      }
+    })();
+
+    const byId = new Map(entryData.map((e) => [e.id, e]));
+    const selected = Array.from(favorites).filter((id) => byId.has(id));
+
+    const grid = document.getElementById('favorites-grid');
+    const empty = document.getElementById('empty-state');
+    const tpl = document.getElementById('harness-template');
+
+    if (selected.length > 0) {
+      empty.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      for (const id of selected) {
+        const entry = byId.get(id);
+        const clone = tpl.content.cloneNode(true);
+        const a = clone.querySelector('a');
+        a.href = `/${lang}/harness/${entry.id}`;
+        clone.querySelector('[data-number]').textContent =
+          '#' + String(entry.number).padStart(2, '0');
+        clone.querySelector('[data-title]').textContent = entry.title;
+        clone.querySelector('[data-description]').textContent = entry.description || '';
+        clone.querySelector('[data-agents]').textContent = entry.agentCount + ' agents';
+        clone.querySelector('[data-skills]').textContent = entry.skillCount + ' skills';
+        grid.appendChild(clone);
+      }
+    }
+  </script>
+</BaseLayout>
