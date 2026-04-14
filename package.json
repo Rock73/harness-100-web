@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "pnpm run parse && astro build",
+    "build": "pnpm run parse && astro build && pagefind --site dist",
     "preview": "astro preview",
     "parse": "tsx src/scripts/parse-harness.ts",
     "typecheck": "astro check && tsc --noEmit",
