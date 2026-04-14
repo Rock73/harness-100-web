@@ -1,0 +1,31 @@
+---
+import DomainBadge from './DomainBadge.astro';
+import type { CollectionEntry } from 'astro:content';
+
+export interface Props {
+  entry: CollectionEntry<'harness'>;
+}
+const { entry } = Astro.props;
+const { id, lang, number, title, domain, tags, agents, skills, description } = entry.data;
+const href = `/${lang}/harness/${id}`;
+---
+<a
+  href={href}
+  class="block bg-bg-elevated border border-border rounded-md p-4 hover:border-accent transition-colors"
+>
+  <div class="flex items-start justify-between gap-2 mb-2">
+    <div class="flex items-center gap-2">
+      <span class="font-mono text-accent-green text-sm">#{number.toString().padStart(2, '0')}</span>
+      <h3 class="font-semibold text-text">{title}</h3>
+    </div>
+    <DomainBadge domain={domain} />
+  </div>
+  {description && (
+    <p class="text-sm text-text-muted line-clamp-2 mb-3">{description}</p>
+  )}
+  <div class="flex gap-4 text-xs text-text-muted font-mono">
+    <span>{agents.length} agents</span>
+    <span>{skills.length} skills</span>
+    {tags.length > 0 && <span>{tags.slice(0, 3).join(' · ')}</span>}
+  </div>
+</a>

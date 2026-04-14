@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HarnessCard from '@/components/HarnessCard.astro';
+
+export async function getStaticPaths() {
+  return [
+    { params: { lang: 'ko' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params as { lang: 'ko' | 'en' };
+
+const all = await getCollection('harness');
+const entries = all
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => a.data.number - b.data.number);
+---
+<BaseLayout title={`Browse — ${lang}`} lang={lang}>
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold">Browse</h1>
+      <p class="text-sm text-text-muted mt-1">{entries.length} harnesses · {lang}</p>
+    </div>
+    <div class="flex gap-2 font-mono text-xs">
+      <a
+        href="/ko/browse"
+        class={lang === 'ko' ? 'text-accent' : 'text-text-muted hover:text-text'}
+      >ko</a>
+      <span class="text-text-muted">/</span>
+      <a
+        href="/en/browse"
+        class={lang === 'en' ? 'text-accent' : 'text-text-muted hover:text-text'}
+      >en</a>
+    </div>
+  </div>
+
+  {entries.length === 0 ? (
+    <p class="text-text-muted">No harnesses found for language: {lang}.</p>
+  ) : (
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {entries.map((entry) => <HarnessCard entry={entry} />)}
+    </div>
+  )}
+</BaseLayout>
