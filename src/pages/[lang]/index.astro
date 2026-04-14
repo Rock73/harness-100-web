@@ -77,7 +77,7 @@ const hero = lang === 'ko' ? HERO_KO : HERO_EN;
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
       {DOMAINS.map((domain) => (
         <a
-          href={`/${lang}/browse#${domain}`}
+          href={`/${lang}/domain/${domain}`}
           class="block bg-bg-elevated border border-border rounded px-3 py-3 hover:border-accent transition-colors text-center"
         >
           <div class="font-mono text-sm text-text">{domain}</div>

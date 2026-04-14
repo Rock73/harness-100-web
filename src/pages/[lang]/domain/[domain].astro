@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HarnessCard from '@/components/HarnessCard.astro';
+import DomainBadge from '@/components/DomainBadge.astro';
+import { DOMAINS } from '@/scripts/domain-map';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of ['ko', 'en'] as const) {
+    for (const domain of DOMAINS) {
+      paths.push({ params: { lang, domain } });
+    }
+  }
+  return paths;
+}
+
+const { lang, domain } = Astro.params as { lang: 'ko' | 'en'; domain: string };
+
+const all = await getCollection('harness');
+const entries = all
+  .filter((e) => e.data.lang === lang && e.data.domain === domain)
+  .sort((a, b) => a.data.number - b.data.number);
+---
+<BaseLayout title={`${domain} · ${lang}`} lang={lang}>
+  <div class="mb-6">
+    <a href={`/${lang}/`} class="font-mono text-xs text-text-muted hover:text-text">← home</a>
+    <div class="flex items-center gap-3 mt-3">
+      <h1 class="text-2xl font-semibold text-text">{domain}</h1>
+      <DomainBadge domain={domain} />
+    </div>
+    <p class="text-sm text-text-muted mt-1">{entries.length} harness{entries.length === 1 ? '' : 'es'} · {lang}</p>
+  </div>
+
+  {entries.length === 0 ? (
+    <p class="text-text-muted">{lang === 'ko' ? '이 도메인에 harness가 없습니다.' : 'No harnesses in this domain.'}</p>
+  ) : (
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {entries.map((entry) => <HarnessCard entry={entry} />)}
+    </div>
+  )}
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import path from 'node:path';
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HarnessCard from '@/components/HarnessCard.astro';
+import { loadCollections } from '@/scripts/load-collections';
+
+export async function getStaticPaths() {
+  const collectionsDir = path.resolve(process.cwd(), 'src/data/collections');
+  const collections = await loadCollections(collectionsDir);
+
+  const paths = [];
+  for (const lang of ['ko', 'en'] as const) {
+    for (const c of collections) {
+      paths.push({
+        params: { lang, slug: c.slug },
+        props: { collection: c },
+      });
+    }
+  }
+  return paths;
+}
+
+const { lang } = Astro.params as { lang: 'ko' | 'en' };
+const { collection } = Astro.props;
+const title = lang === 'ko' ? collection.title : collection.title_en;
+const description = lang === 'ko' ? collection.description : collection.description_en;
+
+const all = await getCollection('harness');
+const included = collection.harnesses
+  .map((id: string) => all.find((e) => e.data.lang === lang && e.data.id === id))
+  .filter((e: unknown): e is NonNullable<typeof e> => e !== undefined);
+---
+<BaseLayout title={title} lang={lang} description={description}>
+  <div class="mb-6">
+    <a href={`/${lang}/collections`} class="font-mono text-xs text-text-muted hover:text-text">← collections</a>
+    <h1 class="text-2xl font-semibold text-text mt-3 mb-2">🔥 {title}</h1>
+    <p class="text-text-muted max-w-2xl">{description}</p>
+    <p class="font-mono text-xs text-text-muted mt-3">
+      {included.length} of {collection.harnesses.length} harnesses available in {lang}
+    </p>
+  </div>
+
+  {included.length === 0 ? (
+    <p class="text-text-muted">
+      {lang === 'ko'
+        ? '이 컬렉션의 harness가 이 언어로 제공되지 않습니다.'
+        : 'No harnesses in this collection are available in this language.'}
+    </p>
+  ) : (
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {included.map((entry) => <HarnessCard entry={entry} />)}
+    </div>
+  )}
+</BaseLayout>
