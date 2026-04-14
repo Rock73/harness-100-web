@@ -1,9 +1,11 @@
 ---
 import path from 'node:path';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HarnessCard from '@/components/HarnessCard.astro';
 import { loadCollections } from '@/scripts/load-collections';
+
+type HarnessDocEntry = CollectionEntry<'harness'>;
 
 export async function getStaticPaths() {
   const collectionsDir = path.resolve(process.cwd(), 'src/data/collections');
@@ -27,9 +29,9 @@ const title = lang === 'ko' ? collection.title : collection.title_en;
 const description = lang === 'ko' ? collection.description : collection.description_en;
 
 const all = await getCollection('harness');
-const included = collection.harnesses
+const included: HarnessDocEntry[] = collection.harnesses
   .map((id: string) => all.find((e) => e.data.lang === lang && e.data.id === id))
-  .filter((e: unknown): e is NonNullable<typeof e> => e !== undefined);
+  .filter((e): e is HarnessDocEntry => e !== undefined);
 ---
 <BaseLayout title={title} lang={lang} description={description}>
   <div class="mb-6">

@@ -19,5 +19,10 @@ export default defineConfig({
     resolve: {
       alias: { '@': '/src' },
     },
+    build: {
+      rollupOptions: {
+        external: ['/pagefind/pagefind.js'],
+      },
+    },
   },
 });

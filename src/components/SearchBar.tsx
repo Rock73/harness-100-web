@@ -26,9 +26,8 @@ export default function SearchBar() {
     let cancelled = false;
     (async () => {
       try {
-        const mod = (await import(
-          /* @vite-ignore */ '/pagefind/pagefind.js'
-        )) as PagefindApi;
+        // @ts-expect-error runtime-only import, served by Pagefind at /pagefind/pagefind.js
+        const mod = (await import(/* @vite-ignore */ '/pagefind/pagefind.js')) as PagefindApi;
         if (!cancelled) pagefindRef.current = mod;
       } catch {
         // dev mode: pagefind index not built yet
